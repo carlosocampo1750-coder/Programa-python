@@ -1,0 +1,39 @@
+# Nombre del estudiante: Carlos Ocampo
+# Programa: Ingenieria de Sistemas
+# Curso: Fundamentos de Programacion
+# Grupo:213022_263
+
+
+def clasificar_sesion(duracion, clics):
+    """Devuelve el nivel de compromiso de una sesión."""
+    if duracion > 180 and clics > 8:
+        return "Alto"
+    if duracion < 60 or clics < 3:
+        return "Bajo"
+    return "Medio"
+
+
+def mostrar_resultados(sesiones):
+    """Muestra una fila de resultados por cada sesión de la matriz."""
+    print(f"{'Cliente':<10}{'Segundos':>9}{'Clics':>8}  Nivel")
+    print("-" * 36)
+    for cliente, duracion, clics in sesiones:
+        nivel = clasificar_sesion(duracion, clics)
+        print(f"{cliente:<10}{duracion:>9}{clics:>8}  {nivel}")
+
+
+def main():
+    # Cada fila contiene cliente, duración en segundos y cantidad de clics.
+    sesiones = [
+        ["C001", 59, 3],
+        ["C002", 60, 3],
+        ["C003", 60, 2],
+        ["C004", 180, 9],
+        ["C005", 181, 9],
+        ["C006", 181, 8],
+    ]
+    mostrar_resultados(sesiones)
+
+
+if __name__ == "__main__":
+    main()
